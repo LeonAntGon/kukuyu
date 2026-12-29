@@ -32,7 +32,7 @@ export default function Pagina() {
           alt="Pérgola de madera con mesa y sillones en el parque, con la luz de la tarde" />
         <div className="portada-texto">
           <h1>Pileta, parque y desayuno casero</h1>
-          <p>Cinco cabañas para hasta cuatro personas en San�José, Entre�Ríos.</p>
+          <p>Cinco cabañas para hasta cuatro personas en San José, Entre Ríos.</p>
           <a className="boton" href="#fechas">Ver fechas</a>
         </div>
       </div>
