@@ -24,8 +24,8 @@ Para verla igual que en Cloudflare: `npm run build` y después `npm start` (http
 
 **Desde la computadora.** `npx wrangler login` una vez, y después `npm run deploy`.
 
-**Foto al compartir.** Después del primer despliegue, Cloudflare da la dirección final. Cargarla con `https://` en
-`NEXT_PUBLIC_SITE_URL` y volver a compilar. Si se usa GitHub, va en Settings > Build > Variables de compilación
+**Foto al compartir.** Sale con la dirección actual, https://kukuyu.leotuc.workers.dev, que está en `src/app/layout.tsx`.
+Si la web pasa a un dominio propio, cambiarla ahí, o cargarla con `https://` en `NEXT_PUBLIC_SITE_URL`, y volver a compilar. Si se usa GitHub, va en Settings > Build > Variables de compilación
 (no en las variables del Worker, que acá no se leen). Desde la computadora, va en `.env.production.local`.
 
 La web tiene `noindex`: cualquiera con el enlace la ve, pero pide a los buscadores que no la muestren.

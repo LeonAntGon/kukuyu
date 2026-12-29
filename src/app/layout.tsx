@@ -13,7 +13,8 @@ const texto = Hanken_Grotesk({ subsets: ["latin"], variable: "--f-texto", displa
 const titulo = Josefin_Sans({ subsets: ["latin"], variable: "--f-titulo", display: "swap" });
 
 export const metadata: Metadata = {
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000"),
+  // WhatsApp necesita la dirección completa y pública de la foto: con localhost no la muestra.
+  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "https://kukuyu.leotuc.workers.dev"),
   ...meta(
     "Cabañas Kukuyú en San José, Entre Ríos",
     "Cinco cabañas para hasta 4 personas, con pileta, parque, parrilla propia y desayuno casero incluido. Elegí tus noches y consultá por WhatsApp.",
