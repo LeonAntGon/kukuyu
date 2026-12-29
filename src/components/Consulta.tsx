@@ -148,7 +148,7 @@ export default function Consulta() {
 
         <label htmlFor="notas">Notas (opcional)</label>
         <textarea id="notas" name="notas" autoComplete="off" rows={3} maxLength={500} aria-describedby="ayuda-notas" value={form.notas} onChange={(e) => cambiar({ notas: e.target.value })} />
-        <p className="ayuda" id="ayuda-notas">Por ejemplo, si necesitás desayuno para celíacos.</p>
+        <p className="ayuda" id="ayuda-notas">Por ejemplo, si en el estar preferís futón o dos camas, o si necesitás desayuno para celíacos.</p>
 
         {mensaje && (
           <details className="vista">

@@ -8,10 +8,7 @@ import { enlaceWhatsApp } from "@/lib/whatsapp";
 
 const externo = { target: "_blank", rel: "noopener noreferrer" };
 const MEDIA = "(min-width: 1240px) 580px, (min-width: 760px) 48vw, 100vw";
-
-function Fachadas() {
-  return <div className="fachadas" aria-hidden="true"><i /><i /><i /><i /><i /></div>;
-}
+const TERCIO = "(min-width: 1240px) 380px, (min-width: 760px) 32vw, 80vw";
 
 export default function Pagina() {
   return (
@@ -31,23 +28,29 @@ export default function Pagina() {
 
       <main id="contenido" tabIndex={-1}>
       <div className="portada">
-        <Foto nombre="portada-01" prioridad className="portada-foto" sizes="(min-width: 900px) 58vw, 130vw"
-          alt="Hamacas paraguayas en el parque, con la pileta, las reposeras y las sombrillas al fondo" />
+        <Foto nombre="pergola-01" prioridad className="portada-foto" sizes="(min-width: 900px) 58vw, 100vw"
+          alt="Pérgola de madera con mesa y sillones en el parque, con la luz de la tarde" />
         <div className="portada-texto">
           <h1>Pileta, parque y desayuno casero</h1>
-          <div>
-            <p>Cinco cabañas para hasta cuatro personas en San José, Entre Ríos.</p>
-            <a className="boton" href="#fechas">Ver fechas</a>
-          </div>
+          <p>Cinco cabañas para hasta cuatro personas en San�José, Entre�Ríos.</p>
+          <a className="boton" href="#fechas">Ver fechas</a>
         </div>
-        <Fachadas />
       </div>
 
         <section id="cabanas" className="seccion">
           <div className="ancho">
             <div className="intro">
-              <h2>Una cabaña entera para ustedes</h2>
-              <p>Son cinco, separadas entre sí, cada una con su parrilla y su lugar para el auto. En las fotos vas a ver distintas cabañas: cada una tiene sus colores.</p>
+              <h2>Cinco cabañas, cada una con su color</h2>
+              <p>Están separadas entre sí y reciben hasta cuatro personas cada una. Todas tienen un dormitorio, estar con cocina, baño, parrilla y lugar para el auto.</p>
+            </div>
+            <div className="frentes" role="group" aria-label="Frentes de tres de las cinco cabañas" tabIndex={0}>
+              <Foto nombre="portada-03" alt="Cabaña de ladrillo y pared coral, con galería, parrilla y mesita" sizes={TERCIO} />
+              <Foto nombre="cabanas-exterior-02" alt="Cabaña ocre con galería y un caballo blanco pastando adelante" sizes={TERCIO} />
+              <Foto nombre="cabanas-exterior-03" alt="Cabaña verde y ladrillo, vista desde una hamaca paraguaya" sizes={TERCIO} />
+            </div>
+            <div className="intro adentro">
+              <h2>Por dentro</h2>
+              <p>Las fotos son de distintas cabañas. Además de los colores, cambian las camas del estar: si tenés preferencia, contanos al consultar.</p>
             </div>
             <div className="ambientes">
               <article>
@@ -105,12 +108,12 @@ export default function Pagina() {
                 <p>Y si se juntan varios, hay un quincho cerrado para 20 personas, también con parrilla.</p>
               </article>
               <article>
-                <Foto nombre="pergola-01" alt="Pérgola de madera con mesa, sillones y cortinas claras" sizes="(min-width: 1240px) 480px, (min-width: 760px) 40vw, 100vw" />
+                <Foto nombre="pergola-02" alt="Pérgola con deck de madera, sillones y una cortina clara" sizes="(min-width: 1240px) 480px, (min-width: 760px) 40vw, 100vw" />
                 <h3>Pérgolas en el parque</h3>
                 <p>Con mesa y sillones, para la sobremesa o el mate.</p>
               </article>
               <article className="grande">
-                <Foto nombre="cabanas-exterior-03" alt="Hamaca paraguaya al sol, con una cabaña verde y ladrillo detrás" sizes="(min-width: 1240px) 680px, (min-width: 760px) 57vw, 100vw" />
+                <Foto nombre="portada-01" alt="Hamacas paraguayas en el parque, con la pileta y las sombrillas al fondo" sizes="(min-width: 1240px) 680px, (min-width: 760px) 57vw, 100vw" />
                 <h3>Parque para quedarse</h3>
                 <p>Hamacas paraguayas, fogón, asador y cancha de tejo.</p>
               </article>
@@ -118,7 +121,7 @@ export default function Pagina() {
           </div>
         </section>
 
-        <section id="desayuno" className="seccion ocre">
+        <section id="desayuno" className="seccion petroleo">
           <div className="ancho desayuno">
             <div>
               <h2>El desayuno va hasta tu cabaña</h2>
@@ -148,18 +151,18 @@ export default function Pagina() {
           </div>
         </section>
 
-        <section id="ubicacion" className="seccion clara">
+        <section id="ubicacion" className="seccion">
           <div className="ancho ubicacion">
-            <Foto nombre="cabanas-exterior-02" alt="Caballo blanco pastando frente a una cabaña pintada de ocre" sizes={MEDIA} />
+            <Foto nombre="parrilla-03" alt="Parrilla y tranquera de madera, con el sol bajando sobre el campo" sizes={MEDIA} />
             <div>
               <h2>Estamos en San{"\u00a0"}José, Entre{"\u00a0"}Ríos</h2>
               <p>Sobre el camino a Liebig, cerca de las termas, de Colón y de Pueblo Liebig.</p>
-              <a className="boton secundario" href={MAPS} {...externo}>Abrir en Google Maps<span className="oculto"> (se abre en otra pestaña)</span></a>
+              <a className="boton" href={MAPS} {...externo}>Abrir en Google Maps<span className="oculto"> (se abre en otra pestaña)</span></a>
             </div>
           </div>
         </section>
 
-        <section id="preguntas" className="seccion">
+        <section id="preguntas" className="seccion clara">
           <div className="ancho preguntas">
             <h2>Preguntas frecuentes</h2>
             <div>
@@ -172,7 +175,6 @@ export default function Pagina() {
       </main>
 
       <footer>
-        <Fachadas />
         <div className="ancho pie">
           <div>
             <p className="marca" translate="no">Kukuyú</p>
