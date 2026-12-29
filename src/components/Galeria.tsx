@@ -1,28 +1,29 @@
 "use client";
 import { useRef, useState } from "react";
-import { GALERIA } from "@/data/sitio";
-import Foto, { fuentes } from "./Foto";
+import Foto, { fuentes, type NombreFoto } from "./Foto";
 
-export default function Galeria() {
+type Props = { fotos: readonly (readonly [NombreFoto, string])[]; titulo: string; prioridad?: boolean };
+
+export default function Galeria({ fotos, titulo, prioridad }: Props) {
   const dialogo = useRef<HTMLDialogElement>(null);
   const inicioX = useRef<number | null>(null);
   const [actual, setActual] = useState<number | null>(null);
   const mover = (paso: number) =>
-    setActual((i) => (i === null ? i : (i + paso + GALERIA.length) % GALERIA.length));
+    setActual((i) => (i === null ? i : (i + paso + fotos.length) % fotos.length));
 
   const abrir = (i: number) => {
     setActual(i);
     dialogo.current?.showModal();
   };
-  const foto = actual === null ? null : GALERIA[actual];
+  const foto = actual === null ? null : fotos[actual];
 
   return (
     <>
       <ul className="mosaico">
-        {GALERIA.map(([nombre, alt], i) => (
+        {fotos.map(([nombre, alt], i) => (
           <li key={nombre}>
             <button type="button" onClick={() => abrir(i)} aria-haspopup="dialog">
-              <Foto nombre={nombre} alt={alt} sizes="(min-width: 1240px) 580px, (min-width: 700px) 50vw, 100vw" />
+              <Foto nombre={nombre} prioridad={prioridad && i === 0} alt={alt} sizes="(min-width: 1240px) 580px, (min-width: 700px) 50vw, 100vw" />
               <span className="oculto">. Ampliar foto</span>
             </button>
           </li>
@@ -32,7 +33,7 @@ export default function Galeria() {
       <dialog
         ref={dialogo}
         className="visor"
-        aria-label="Fotos de Cabañas Kukuyú"
+        aria-label={titulo}
         onClose={() => setActual(null)}
         onClick={(e) => e.target === e.currentTarget && dialogo.current?.close()}
         onKeyDown={(e) => {
@@ -55,7 +56,7 @@ export default function Galeria() {
             >
               <img key={foto[0]} sizes="100vw" {...fuentes(foto[0])} alt={foto[1]} />
               <figcaption aria-live="polite">
-                {foto[1]} <span>({actual + 1} de {GALERIA.length})</span>
+                {foto[1]} <span>({actual + 1} de {fotos.length})</span>
               </figcaption>
             </figure>
             <div className="visor-botones">

@@ -19,7 +19,4 @@ for (const carpeta of await readdir(ORIGEN)) {
   }
 }
 await writeFile("src/data/fotos.json", JSON.stringify(datos, null, 1));
-await sharp(path.join(ORIGEN, "exterior/pergola-01.jpg"))
-  .extract({ left: 0, top: 225, width: 1080, height: 567 })
-  .jpeg({ quality: 80 }).toFile("public/compartir.jpg");
 console.log(Object.keys(datos).length, "fotos listas");

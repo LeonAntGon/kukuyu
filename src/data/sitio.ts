@@ -2,7 +2,6 @@ export const WHATSAPP = "5491169963026";
 export const MAPS = "https://www.google.com/maps?cid=12688530753331921391";
 export const INSTAGRAM = "https://www.instagram.com/kukuyu.complejo/";
 export const MAX_POR_CABANA = 4;
-export const CANTIDAD_CABANAS = 5;
 
 export const GALERIA = [
   ["portada-02", "Reposeras rojas y sombrilla al borde de la pileta, con el parque al lado"],
@@ -34,10 +33,10 @@ export const PREGUNTAS = [
 ] as const;
 
 export const ENLACES = [
-  ["#cabanas", "Cabañas"],
-  ["#parque", "Pileta y parque"],
-  ["#desayuno", "Desayuno"],
-  ["#galeria", "Fotos"],
-  ["#ubicacion", "Cómo llegar"],
-  ["#preguntas", "Preguntas"],
+  ["/#cabanas", "Cabañas"],
+  ["/#parque", "Pileta y parque"],
+  ["/#desayuno", "Desayuno"],
+  ["/#galeria", "Fotos"],
+  ["/#ubicacion", "Cómo llegar"],
+  ["/#preguntas", "Preguntas"],
 ] as const;

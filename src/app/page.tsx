@@ -1,32 +1,15 @@
+import Cabanas from "@/components/Cabanas";
 import Consulta from "@/components/Consulta";
 import Foto from "@/components/Foto";
 import Galeria from "@/components/Galeria";
-import IconoWhatsApp from "@/components/IconoWhatsApp";
-import Menu from "@/components/Menu";
-import { ENLACES, INSTAGRAM, MAPS, PREGUNTAS } from "@/data/sitio";
-import { enlaceWhatsApp } from "@/lib/whatsapp";
+import { GALERIA, MAPS, PREGUNTAS } from "@/data/sitio";
 
 const externo = { target: "_blank", rel: "noopener noreferrer" };
 const MEDIA = "(min-width: 1240px) 580px, (min-width: 760px) 48vw, 100vw";
-const TERCIO = "(min-width: 1240px) 380px, (min-width: 760px) 32vw, 80vw";
 
 export default function Pagina() {
   return (
-    <>
-      <a className="saltar" href="#contenido">Ir al contenido</a>
-
-      <header className="cabecera">
-        <span className="marca" translate="no">Kukuyú</span>
-        <nav aria-label="Secciones">
-          <ul className="enlaces">
-            {ENLACES.map(([href, texto]) => <li key={href}><a href={href}>{texto}</a></li>)}
-            <li><a href={enlaceWhatsApp()} {...externo}>WhatsApp</a></li>
-          </ul>
-          <Menu />
-        </nav>
-      </header>
-
-      <main id="contenido" tabIndex={-1}>
+    <main id="contenido" tabIndex={-1}>
       <div className="portada">
         <Foto nombre="pergola-01" prioridad className="portada-foto" sizes="(min-width: 900px) 58vw, 100vw"
           alt="Pérgola de madera con mesa y sillones en el parque, con la luz de la tarde" />
@@ -41,13 +24,9 @@ export default function Pagina() {
           <div className="ancho">
             <div className="intro">
               <h2>Cinco cabañas, cada una con su color</h2>
-              <p>Están separadas entre sí y reciben hasta cuatro personas cada una. Todas tienen un dormitorio, estar con cocina, baño, parrilla y lugar para el auto.</p>
+              <p>Están separadas entre sí y reciben hasta cuatro personas cada una. Todas tienen un dormitorio, estar con cocina, baño, parrilla y lugar para el auto. Entrá a cada una para ver sus fotos y consultar fechas.</p>
             </div>
-            <div className="frentes" role="group" aria-label="Frentes de tres de las cinco cabañas" tabIndex={0}>
-              <Foto nombre="portada-03" alt="Cabaña de ladrillo y pared coral, con galería, parrilla y mesita" sizes={TERCIO} />
-              <Foto nombre="cabanas-exterior-02" alt="Cabaña ocre con galería y un caballo blanco pastando adelante" sizes={TERCIO} />
-              <Foto nombre="cabanas-exterior-03" alt="Cabaña verde y ladrillo, vista desde una hamaca paraguaya" sizes={TERCIO} />
-            </div>
+            <Cabanas />
             <div className="intro adentro">
               <h2>Por dentro</h2>
               <p>Las fotos son de distintas cabañas. Además de los colores, cambian las camas del estar: si tenés preferencia, contanos al consultar.</p>
@@ -137,7 +116,7 @@ export default function Pagina() {
         <section id="galeria" className="seccion">
           <div className="ancho">
             <h2>Recorré el lugar</h2>
-            <Galeria />
+            <Galeria fotos={GALERIA} titulo="Fotos de Cabañas Kukuyú" />
           </div>
         </section>
 
@@ -153,7 +132,7 @@ export default function Pagina() {
 
         <section id="ubicacion" className="seccion">
           <div className="ancho ubicacion">
-            <Foto nombre="parrilla-03" alt="Parrilla y tranquera de madera, con el sol bajando sobre el campo" sizes={MEDIA} />
+            <Foto nombre="pileta-03" alt="El sol bajando sobre el campo, reflejado en la pileta" sizes={MEDIA} />
             <div>
               <h2>Estamos en San{"\u00a0"}José, Entre{"\u00a0"}Ríos</h2>
               <p>Sobre el camino a Liebig, cerca de las termas, de Colón y de Pueblo Liebig.</p>
@@ -173,24 +152,5 @@ export default function Pagina() {
           </div>
         </section>
       </main>
-
-      <footer>
-        <div className="ancho pie">
-          <div>
-            <p className="marca" translate="no">Kukuyú</p>
-            <p>Complejo de cabañas en San José, Entre Ríos</p>
-          </div>
-          <ul>
-            <li><a href={enlaceWhatsApp()} {...externo}>WhatsApp +54 9 11 6996-3026</a></li>
-            <li><a href={INSTAGRAM} {...externo}>Instagram</a></li>
-          </ul>
-          <p className="muestra">Página de muestra. Las reservas se confirman por WhatsApp.</p>
-        </div>
-      </footer>
-
-      <aside aria-label="Contacto rápido">
-        <a className="barra-wa" href={enlaceWhatsApp()} {...externo}><IconoWhatsApp />Escribinos por WhatsApp</a>
-      </aside>
-    </>
   );
 }

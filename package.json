@@ -8,13 +8,15 @@
     "start": "wrangler dev",
     "deploy": "npm run build && wrangler deploy",
     "fotos": "node scripts/fotos.mjs",
+    "og": "node scripts/og.mjs",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
     "next": "^16.5.3",
     "react": "^19.3.1",
     "react-day-picker": "^10.0.3",
-    "react-dom": "^19.3.1"
+    "react-dom": "^19.3.1",
+    "react-phone-number-input": "^3.4.18"
   },
   "devDependencies": {
     "@types/node": "^26.6.12",

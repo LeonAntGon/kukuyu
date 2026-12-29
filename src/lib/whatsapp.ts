@@ -1,22 +1,34 @@
 import { WHATSAPP } from "@/data/sitio";
-import { contarNoches, type ReservaPayload } from "@/lib/zentt";
+import { contarNoches, desdeISO } from "./fechas";
+import type { ReservaPayload } from "./zentt";
+
+/** Mismos códigos que el formulario de La Norita. */
+export const MOTIVOS = [
+  ["vacaciones", "Vacaciones"],
+  ["trabajo", "Trabajo"],
+  ["escapada", "Escapada romántica"],
+  ["familia", "Familia"],
+  ["otro", "Otro"],
+] as const;
 
 const largo = new Intl.DateTimeFormat("es-AR", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
 export const plural = (n: number, uno: string, varios: string) => `${n} ${n === 1 ? uno : varios}`;
-const fecha = (iso: string) => new Date(`${iso}T12:00:00`);
 
-export function mensajeConsulta(r: ReservaPayload, cabanas: number): string {
-  const noches = contarNoches(fecha(r.check_in), fecha(r.check_out));
-  const personas = plural(r.adultos, "adulto", "adultos") + (r.ninos ? ` y ${plural(r.ninos, "niño", "niños")}` : "");
+export function mensajeConsulta(r: ReservaPayload, cabana: string): string {
+  const [entrada, salida] = [desdeISO(r.check_in), desdeISO(r.check_out)];
+  const motivo = MOTIVOS.find(([codigo]) => codigo === r.motivo_viaje)?.[1];
   return [
-    `Hola, soy ${r.nombre_turista}. Quiero consultar por ${cabanas === 1 ? "una cabaña" : `${cabanas} cabañas`} en Kukuyú.`,
+    `Hola, soy ${r.nombre_turista}. Quiero consultar por la ${cabana} de Kukuyú.`,
     "",
-    `Llegada: ${largo.format(fecha(r.check_in))}`,
-    `Salida: ${largo.format(fecha(r.check_out))}`,
-    `Estadía: ${plural(noches, "noche", "noches")}`,
-    `Personas: ${personas}`,
+    `Llegada: ${largo.format(entrada)}`,
+    `Salida: ${largo.format(salida)}`,
+    `Estadía: ${plural(contarNoches(entrada, salida), "noche", "noches")}`,
+    `Personas: ${plural(r.adultos, "adulto", "adultos")}${r.ninos ? ` y ${plural(r.ninos, "niño", "niños")}` : ""}`,
     ...(r.mascotas ? [`Mascotas: ${r.mascotas_detalle || "sí"}`] : []),
+    ...(motivo ? [`Motivo del viaje: ${motivo}`] : []),
     ...(r.notas ? [`Notas: ${r.notas}`] : []),
+    `WhatsApp: ${r.telefono_turista}`,
+    `Email: ${r.email_turista}`,
     "",
     "¿Hay lugar en esas fechas? ¿Cuál es la tarifa?",
   ].join("\n");
